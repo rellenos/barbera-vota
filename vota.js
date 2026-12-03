@@ -172,7 +172,9 @@
   // ---------- mayors ----------
   function mayors() {
     var col = function (p) { return /PSC/.test(p) ? fam.psc.color : /PSUC/.test(p) ? fam.comuns.color : /PCXB|PCPB/i.test(p.replace(/\./g, '')) ? fam.local.color : '#9aa0aa'; };
-    $('mayors').innerHTML = V.mayors.map(function (m) {
+    $('mayors').innerHTML = (V.earlierMayors || []).map(function (m) {
+      return '<li class="earlier"><span class="when">Abans del 1979</span><span>' + esc(m.name) + ' <small>(' + esc(m.life) + ')</small><small class="note">' + esc(m.note) + '</small></span></li>';
+    }).join('') + V.mayors.map(function (m) {
       return '<li><span class="when">' + m.from.slice(0, 4) + '–' + (m.to ? m.to.slice(0, 4) : 'avui') + '</span><span>' + esc(m.name) + '</span><span class="party" style="background:' + col(m.party) + '">' + esc(m.party) + '</span></li>';
     }).join('');
   }
