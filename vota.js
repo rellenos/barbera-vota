@@ -19,7 +19,7 @@
   };
   var hideTip = function () { tip.hidden = true; };
 
-  var TYPES = ['M', 'A', 'G', 'E'];
+  var TYPES = ['M', 'A', 'G', 'S', 'E', 'R'];
   var state = { t: 'M', id: null, off: {} };
   try { var h = location.hash.slice(1); if (TYPES.indexOf(h[0]) >= 0) { state.t = h[0]; if (V.elections.some(function (e) { return e.id === h; })) state.id = h; } } catch (e) {}
   var of = function (t) { return V.elections.filter(function (e) { return e.t === t && e.parties.length; }); };
@@ -91,12 +91,13 @@
   function evolution() {
     var list = of(state.t);
     $('evo-title').textContent = 'Evolució del vot · ' + V.types[state.t];
+    $('evo-hint').textContent = state.t === 'R' ? 'Percentatge de sí, no i en blanc sobre els vots vàlids. Toca un any per veure\'n el detall.' : 'Percentatge sobre els vots vàlids, per famílies de partits. Toca un any per veure\'n el detall.';
     var xs = list.map(function (e) { return { label: label(e), title: e.name, ref: e.id }; });
     var shares = V.families.map(function (f) {
       var points = [];
       list.forEach(function (e, i) {
         var v = e.parties.filter(function (p) { return p.f === f.id; }).reduce(function (s, p) { return s + p.v; }, 0);
-        if (v) points.push({ x: i, y: pct(v, e.valid) });
+        if (v) points.push({ x: i, y: pct(v, e.base || e.valid) });
       });
       return { id: f.id, name: f.name, color: f.color, points: points, max: Math.max.apply(null, points.map(function (p) { return p.y; }).concat([0])) };
     }).filter(function (s) { return s.max >= 1.5; });
@@ -122,7 +123,7 @@
     var top = e.parties[0] ? e.parties[0].v : 1;
     $('det-bars').innerHTML = e.parties.filter(function (p, i) { return i < 12 || p.e; }).map(function (p) {
       var c = p.c || (fam[p.f] || fam.altres).color;
-      return '<li><span class="nm" title="' + esc(p.n) + '">' + esc(p.s) + '<small>' + esc(p.n) + '</small></span><span class="bar"><span style="width:' + (100 * p.v / top).toFixed(1) + '%;background:' + c + '"></span></span><span class="pc">' + fmtP(pct(p.v, e.valid)) + '<small>' + fmtN(p.v) + (state.t === 'M' && p.e ? ' · ' + p.e + ' reg.' : '') + '</small></span></li>';
+      return '<li><span class="nm" title="' + esc(p.n) + '">' + esc(p.s) + '<small>' + esc(p.n) + '</small></span><span class="bar"><span style="width:' + (100 * p.v / top).toFixed(1) + '%;background:' + c + '"></span></span><span class="pc">' + fmtP(pct(p.v, e.base || e.valid)) + '<small>' + fmtN(p.v) + (state.t === 'M' && p.e ? ' · ' + p.e + ' reg.' : '') + '</small></span></li>';
     }).join('') + (e.parties.length > 12 ? '<li class="empty">i ' + (e.parties.length - 12) + ' candidatures més</li>' : '');
     // side: municipal elections show the council and the mayors of the term; the others, blank and null votes
     var side = $('det-side');
@@ -141,7 +142,7 @@
           return '<li><b><i style="background:' + color(p.s) + '"></i>' + esc(p.s) + '</b><span>' + esc(names.join(', ')) + '</span></li>';
         }).join('') + '</ul>' : '');
     } else {
-      side.innerHTML = '<h3>Vots</h3><ul class="people">' +
+      side.innerHTML = (e.multi ? '<p class="old-note" style="margin-bottom:12px">Al Senat cada votant pot triar fins a tres candidats: aquí cada candidatura compta el seu candidat més votat i els percentatges són entre candidatures.</p>' : '') + '<h3>Vots</h3><ul class="people">' +
         '<li><b>Vàlids</b><span>' + fmtN(e.valid) + '</span></li>' +
         '<li><b>En blanc</b><span>' + fmtN(e.blanks) + ' (' + fmtP(pct(e.blanks, e.valid)) + ')</span></li>' +
         '<li><b>Nuls</b><span>' + fmtN(e.nulls) + '</span></li>' +
