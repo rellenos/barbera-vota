@@ -1,4 +1,4 @@
-/* Barberà vota: cards with SVG charts, on top of the shared look of deiyx.cat (../assets/site.css). */
+/* Barberà vota: cards with SVG charts, on top of the shared look of deiyx.cat (assets/site.css, a copy of the one on deiyx.cat). */
 main.wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding-bottom: 20px; }
 .page-head { padding-bottom: 8px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; scroll-margin-top: 12px; }
