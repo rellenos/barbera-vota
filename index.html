@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Barberà vota · deiyx.cat</title>
+  <meta name="description" content="Totes les eleccions a Barberà del Vallès des del 1976: municipals, Parlament, Congrés, europees i referèndums. Vots, participació, regidors i alcaldes.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="vota.css">
+</head>
+<body>
+  <header class="wrap top">
+    <a class="home" href="/">deiyx<span>.</span>cat</a>
+    <nav aria-label="Seccions del web"><a href="/#mapes">Projectes</a><a href="../recursos/">Recursos</a><a href="../galeria/">Galeria</a></nav>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <h1>Barberà vota</h1>
+      <p>Totes les eleccions a Barberà del Vallès des del 1976: com ha votat la ciutat, quanta gent hi ha anat i qui ha governat l'Ajuntament.</p>
+      <nav class="chips-nav" id="types" aria-label="Tipus d'elecció"></nav>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 id="evo-title">Evolució del vot</h2>
+        <p class="hint">Percentatge sobre els vots vàlids, per famílies de partits. Toca un any per veure'n el detall.</p>
+      </div>
+      <div class="chart" id="evo"></div>
+      <ul class="legend" id="evo-legend"></ul>
+    </section>
+
+    <section class="card" id="detail">
+      <div class="card-head">
+        <h2 id="det-title">Resultats</h2>
+        <div class="years chips-nav" id="years" aria-label="Elecció"></div>
+      </div>
+      <div class="det-grid">
+        <div>
+          <div class="stats" id="det-stats"></div>
+          <ol class="bars" id="det-bars"></ol>
+        </div>
+        <aside id="det-side"></aside>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Participació</h2>
+        <p class="hint">Votants sobre el cens, a totes les eleccions i referèndums.</p>
+      </div>
+      <div class="chart" id="turnout"></div>
+      <ul class="legend" id="turnout-legend"></ul>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Alcaldes i alcaldesses</h2></div>
+      <ol class="mayors" id="mayors"></ol>
+    </section>
+
+    <p class="note">Dades: Generalitat de Catalunya, <a href="https://analisi.transparenciacatalunya.cat/">Dades Obertes Catalunya</a> (processos electorals, persones candidates i historial d'alcaldes). Els partits s'agrupen en famílies per seguir-los en el temps; el detall de cada elecció mostra les candidatures amb el seu nom. Les eleccions al Senat (vot a persones) no s'hi inclouen.</p>
+  </main>
+
+  <div class="tip" id="tip" hidden></div>
+
+  <footer class="wrap site">
+    <span><a href="/">deiyx.cat</a> · 2026</span>
+    <span class="contact"><a href="https://github.com/rellenos">GitHub</a><a href="https://deiyx.itch.io/">itch.io</a><a href="https://www.flickr.com/photos/deiyx/">Flickr</a><a href="https://www.instagram.com/fotopicturas/">Instagram</a><a href="https://x.com/deicedcream">X</a></span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="vota.js"></script>
+</body>
+</html>
