@@ -132,11 +132,13 @@
         (e.census && e.census < 500 ? 'Fins al 1933 només votaven els homes. ' : '') + 'No hi ha dades de participació.</p>';
     } else if (state.t === 'M') {
       var y0 = e.date.slice(0, 4), term = y0 + '-' + (+y0 + 4);
-      var mayors = V.mayors.filter(function (m) { return m.term === term; });
+      // the mayors during this council: from this election to the next municipal one
+      var next = list.filter(function (x) { return x.date > e.date; })[0], end = next ? next.date : '9999';
+      var mayors = V.mayors.filter(function (m) { return m.from < end && (!m.to || m.to > e.date); });
       var color = function (s) { var p = e.parties.find(function (q) { return q.s === s; }); return p ? p.c || (fam[p.f] || fam.altres).color : '#999'; };
       side.innerHTML = '<h3>Ple municipal · ' + seats + ' regidors</h3><div class="council">' +
         e.parties.filter(function (p) { return p.e; }).map(function (p) { return Array(p.e + 1).join('<i style="background:' + (p.c || (fam[p.f] || fam.altres).color) + '" title="' + esc(p.s) + '"></i>'); }).join('') + '</div>' +
-        (mayors.length ? '<div class="mayor-now">' + mayors.map(function (m) { return '<div><small>Alcalde/essa des del ' + dateCa(m.from) + '</small>' + esc(m.name) + ' · ' + esc(m.party) + '</div>'; }).join('') + '</div>' : '') +
+        (mayors.length ? '<div class="mayor-now">' + mayors.map(function (m) { return '<div><small>Alcalde/essa del ' + dateCa(m.from) + (m.to ? ' al ' + dateCa(m.to) : ' ençà') + '</small>' + esc(m.name) + ' · ' + esc(m.party) + '</div>'; }).join('') + '</div>' : '') +
         (e.elected && e.elected.length ? '<ul class="people">' + e.parties.filter(function (p) { return p.e; }).map(function (p) {
           var names = e.elected.filter(function (x) { return x.s === p.s; }).map(function (x) { return x.n; });
           return '<li><b><i style="background:' + color(p.s) + '"></i>' + esc(p.s) + '</b><span>' + esc(names.join(', ')) + '</span></li>';
@@ -170,7 +172,7 @@
   function mayors() {
     var col = function (p) { return /PSC/.test(p) ? fam.psc.color : /PSUC/.test(p) ? fam.comuns.color : /PCXB|PCPB/i.test(p.replace(/\./g, '')) ? fam.local.color : '#9aa0aa'; };
     $('mayors').innerHTML = V.mayors.map(function (m) {
-      return '<li><span class="when">' + m.from.slice(0, 4) + '</span><span>' + esc(m.name) + '</span><span class="party" style="background:' + col(m.party) + '">' + esc(m.party) + '</span></li>';
+      return '<li><span class="when">' + m.from.slice(0, 4) + '–' + (m.to ? m.to.slice(0, 4) : 'avui') + '</span><span>' + esc(m.name) + '</span><span class="party" style="background:' + col(m.party) + '">' + esc(m.party) + '</span></li>';
     }).join('');
   }
 

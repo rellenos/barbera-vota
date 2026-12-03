@@ -50,7 +50,7 @@ main.wrap { display: grid; gap: 20px; padding-bottom: 20px; }
 .mayor-now small { color: var(--muted); display: block; }
 
 .mayors { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-.mayors li { display: grid; grid-template-columns: 6.5em minmax(0, 1fr) auto; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14.5px; align-items: center; }
+.mayors li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) auto; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14.5px; align-items: center; }
 .mayors li:first-child { border-top: 0; }
 .mayors .when { color: var(--muted); font-variant-numeric: tabular-nums; }
 .mayors .party { font-size: 12.5px; padding: 2px 9px; border-radius: 999px; color: #fff; font-weight: 600; white-space: nowrap; }
@@ -66,6 +66,6 @@ main.wrap { display: grid; gap: 20px; padding-bottom: 20px; }
   .card { padding: 16px; }
   .det-grid { grid-template-columns: minmax(0, 1fr); }
   .bars li { grid-template-columns: minmax(0, 6.5em) minmax(0, 1fr) 6.6em; }
-  .mayors li { grid-template-columns: 5.4em minmax(0, 1fr); }
+  .mayors li { grid-template-columns: 6.6em minmax(0, 1fr); }
   .mayors .party { grid-column: 2; justify-self: start; }
 }
