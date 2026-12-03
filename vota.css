@@ -16,6 +16,10 @@ main.wrap { display: grid; gap: 20px; padding-bottom: 20px; }
 .chart .series path { fill: none; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
 .chart .series circle { stroke: var(--card); stroke-width: 1.5; }
 .chart .col { fill: transparent; cursor: pointer; }
+.chart .gap { pointer-events: none; }
+.chart .gap rect { fill: var(--chip); }
+.chart .gap text { fill: var(--muted); font-size: 11px; font-family: var(--font-body); }
+.old-note { color: var(--muted); font-size: 13.5px; margin: 0; }
 .chart .col:hover, .chart .col.on { fill: var(--chip); }
 .legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 12px 0 0; padding: 0; font-size: 13.5px; }
 .legend li { display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }

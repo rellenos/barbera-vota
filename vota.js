@@ -23,7 +23,7 @@
   var state = { t: 'M', id: null, off: {} };
   try { var h = location.hash.slice(1); if (TYPES.indexOf(h[0]) >= 0) { state.t = h[0]; if (V.elections.some(function (e) { return e.id === h; })) state.id = h; } } catch (e) {}
   var of = function (t) { return V.elections.filter(function (e) { return e.t === t && e.parties.length; }); };
-  var label = function (e) { return e.id === 'G20192' ? '2019 (nov.)' : e.id === 'G20191' ? '2019 (abr.)' : e.date.slice(0, 4); };
+  var label = function (e) { return e.id === 'G20192' ? '2019 (nov.)' : e.id === 'G20191' ? '2019 (abr.)' : e.id === 'G1931P' ? '1931' : e.date.slice(0, 4); };
 
   // ---------- type tabs ----------
   var types = $('types');
@@ -64,10 +64,25 @@
       r.addEventListener('mouseleave', hideTip);
       if (opts.onPick) r.addEventListener('click', function () { opts.onPick(x.ref); });
     });
+    if (opts.gapAfter != null && opts.gapAfter >= 0 && opts.gapAfter < xs.length - 1) {
+      var gx0 = xAt(opts.gapAfter), gx1 = xAt(opts.gapAfter + 1);
+      var band = el('g', { class: 'gap' }, svg);
+      el('rect', { x: gx0 + 8, y: m.t, width: Math.max(0, gx1 - gx0 - 16), height: H - m.t - m.b, rx: 6 }, band);
+      el('text', { x: (gx0 + gx1) / 2, y: m.t + 16, 'text-anchor': 'middle' }, band).textContent = 'dictadura';
+      el('text', { x: (gx0 + gx1) / 2, y: m.t + 30, 'text-anchor': 'middle' }, band).textContent = '1939–1975';
+    }
     var gs = el('g', { class: 'series' }, svg);
     series.forEach(function (s) {
       var pts = s.points.slice().sort(function (a, b) { return a.x - b.x; });
-      if (opts.lines !== false && pts.length > 1) el('path', { d: 'M' + pts.map(function (p) { return xAt(p.x).toFixed(1) + ' ' + yAt(p.y).toFixed(1); }).join('L'), stroke: s.color }, gs);
+      if (opts.lines !== false && pts.length > 1) {
+        var d = '', prev = null;
+        pts.forEach(function (p) {
+          var cut = !prev || (opts.gapAfter != null && prev.x <= opts.gapAfter && p.x > opts.gapAfter);
+          d += (cut ? 'M' : 'L') + xAt(p.x).toFixed(1) + ' ' + yAt(p.y).toFixed(1);
+          prev = p;
+        });
+        el('path', { d: d, stroke: s.color }, gs);
+      }
       pts.forEach(function (p) { el('circle', { cx: xAt(p.x), cy: yAt(p.y), r: opts.lines === false ? 5 : 3.6, fill: s.color }, gs); });
     });
   }
@@ -85,7 +100,8 @@
       });
       return { id: f.id, name: f.name, color: f.color, points: points, max: Math.max.apply(null, points.map(function (p) { return p.y; }).concat([0])) };
     }).filter(function (s) { return s.max >= 1.5; });
-    lineChart($('evo'), xs, shares.filter(function (s) { return !state.off[s.id]; }), { label: 'Evolució del vot', selected: state.id, onPick: function (id) { state.id = id; render(); $('detail').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+    var gapAfter = -1; list.forEach(function (e, i) { if (e.old) gapAfter = i; });
+    lineChart($('evo'), xs, shares.filter(function (s) { return !state.off[s.id]; }), { label: 'Evolució del vot', selected: state.id, gapAfter: gapAfter, onPick: function (id) { state.id = id; render(); $('detail').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
     var lg = $('evo-legend');
     lg.innerHTML = shares.map(function (s) { return '<li data-f="' + s.id + '"' + (state.off[s.id] ? ' class="off"' : '') + '><i style="background:' + s.color + '"></i>' + esc(s.name) + '</li>'; }).join('');
     lg.onclick = function (ev) { var li = ev.target.closest('li'); if (!li) return; state.off[li.dataset.f] = !state.off[li.dataset.f]; evolution(); };
@@ -100,9 +116,9 @@
     $('years').onclick = function (ev) { var b = ev.target.closest('button'); if (b) { state.id = b.dataset.id; render(); } };
     $('det-title').textContent = e.name;
     var seats = e.parties.reduce(function (s, p) { return s + p.e; }, 0);
-    $('det-stats').innerHTML = [
-      ['Data', dateCa(e.date)], ['Participació', fmtP(pct(e.voters, e.census))], ['Votants', fmtN(e.voters)], ['Cens', fmtN(e.census)],
-    ].map(function (s) { return '<span>' + s[0] + '<b>' + s[1] + '</b></span>'; }).join('');
+    $('det-stats').innerHTML = (e.old ? [['Data', dateCa(e.date)], ['Cens', e.census ? fmtN(e.census) : '—']]
+      : [['Data', dateCa(e.date)], ['Participació', fmtP(pct(e.voters, e.census))], ['Votants', fmtN(e.voters)], ['Cens', fmtN(e.census)]])
+      .map(function (s) { return '<span>' + s[0] + '<b>' + s[1] + '</b></span>'; }).join('');
     var top = e.parties[0] ? e.parties[0].v : 1;
     $('det-bars').innerHTML = e.parties.filter(function (p, i) { return i < 12 || p.e; }).map(function (p) {
       var c = p.c || (fam[p.f] || fam.altres).color;
@@ -110,7 +126,10 @@
     }).join('') + (e.parties.length > 12 ? '<li class="empty">i ' + (e.parties.length - 12) + ' candidatures més</li>' : '');
     // side: municipal elections show the council and the mayors of the term; the others, blank and null votes
     var side = $('det-side');
-    if (state.t === 'M') {
+    if (e.old) {
+      side.innerHTML = '<h3>Segona República</h3><p class="old-note">Barberà del Vallès es deia <b>Santa Maria de Barberà</b>. Es votava amb llistes obertes: cada votant podia triar diversos candidats, de manera que aquí cada candidatura compta els vots del seu candidat més votat i els percentatges són entre candidatures, no sobre els votants. ' +
+        (e.census && e.census < 500 ? 'Fins al 1933 només votaven els homes. ' : '') + 'No hi ha dades de participació.</p>';
+    } else if (state.t === 'M') {
       var y0 = e.date.slice(0, 4), term = y0 + '-' + (+y0 + 4);
       var mayors = V.mayors.filter(function (m) { return m.term === term; });
       var color = function (s) { var p = e.parties.find(function (q) { return q.s === s; }); return p ? p.c || (fam[p.f] || fam.altres).color : '#999'; };
@@ -133,7 +152,7 @@
   // ---------- turnout of every election and referendum ----------
   var TCOL = { M: '#c8102e', A: '#f2a900', G: '#1f6fb2', E: '#1f8a4c', R: '#8b2f8f' };
   function turnout() {
-    var all = V.elections.filter(function (e) { return e.census; });
+    var all = V.elections.filter(function (e) { return e.census && e.voters; });
     var years = []; for (var y = 1976; y <= 2026; y++) years.push(y);
     var xs = years.map(function (y) { return { label: String(y), title: String(y), ref: null }; });
     var series = ['M', 'A', 'G', 'E', 'R'].map(function (t) {
