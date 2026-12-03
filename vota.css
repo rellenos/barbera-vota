@@ -1,5 +1,5 @@
 /* Barberà vota: cards with SVG charts, on top of the shared look of deiyx.cat (../assets/site.css). */
-main.wrap { display: grid; gap: 20px; padding-bottom: 20px; }
+main.wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding-bottom: 20px; }
 .page-head { padding-bottom: 8px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; scroll-margin-top: 12px; }
 .card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
@@ -69,3 +69,5 @@ main.wrap { display: grid; gap: 20px; padding-bottom: 20px; }
   .mayors li { grid-template-columns: 6.6em minmax(0, 1fr); }
   .mayors .party { grid-column: 2; justify-self: start; }
 }
+.more-link { display: inline-block; margin-top: 16px; font-weight: 600; font-size: 14.5px; color: var(--text); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; }
+.more-link:hover { border-color: var(--muted); }

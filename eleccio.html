@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Elecció · Barberà vota · deiyx.cat</title>
+  <meta name="description" content="Resultats d'una elecció a Barberà del Vallès: vots, escons, participació, comparació amb l'anterior i resultats per secció censal.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="vota.css">
+  <link rel="stylesheet" href="eleccio.css">
+</head>
+<body>
+  <header class="wrap top">
+    <a class="home" href="/">deiyx<span>.</span>cat</a>
+    <nav aria-label="Seccions del web"><a href="./">Barberà vota</a><a href="/#mapes">Projectes</a></nav>
+  </header>
+
+  <div class="banner" id="banner"><div class="wrap"><span id="banner-text"></span></div></div>
+
+  <main class="wrap">
+    <div class="el-head">
+      <a class="back" href="./" id="back">← Totes les eleccions</a>
+      <h1 id="title">Elecció</h1>
+      <p id="subtitle"></p>
+      <nav class="prevnext" id="prevnext" aria-label="Altres eleccions del mateix tipus"></nav>
+    </div>
+
+    <div class="el-grid">
+      <section class="card">
+        <div class="card-head"><h2>Resultats</h2><p class="hint" id="res-hint"></p></div>
+        <div class="table-wrap"><table class="results" id="results"></table></div>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2 id="hemi-title">Distribució d'escons</h2></div>
+        <div id="hemi" class="hemi"></div>
+        <ul class="legend" id="hemi-legend"></ul>
+        <div id="council"></div>
+      </section>
+    </div>
+
+    <section class="card" id="compare-card">
+      <div class="card-head"><h2 id="cmp-title">Respecte de l'anterior</h2><p class="hint">Diferència de percentatge per famílies de partits.</p></div>
+      <div id="compare"></div>
+    </section>
+
+    <section class="card" id="sections-card">
+      <div class="card-head"><h2>Per seccions censals</h2><p class="hint" id="sec-hint">Percentatge de vot de cada candidatura a cada secció (districte-secció). La primera columna és la candidatura guanyadora.</p></div>
+      <div class="secmap" id="secmap" hidden>
+        <nav class="chips-nav" id="map-modes" aria-label="Què mostra el mapa"></nav>
+        <div class="map-box" id="map-box"></div>
+        <p class="hint" id="map-hint"></p>
+      </div>
+      <div class="winners" id="winners"></div>
+      <div class="table-wrap"><table class="sections" id="sections"></table></div>
+    </section>
+
+    <p class="note" id="note"></p>
+  </main>
+
+  <div class="tip" id="tip" hidden></div>
+
+  <footer class="wrap site">
+    <span><a href="/">deiyx.cat</a> · <a href="./">Barberà vota</a></span>
+    <span>Dades: <a href="https://analisi.transparenciacatalunya.cat/">Dades Obertes Catalunya</a></span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="seccions.js"></script>
+  <script src="seccions-geo.js"></script>
+  <script src="eleccio.js"></script>
+</body>
+</html>

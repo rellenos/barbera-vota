@@ -1,0 +1,67 @@
+/* The page of one election: a banner, results with seats, a hemicycle, the change from the previous one, sections. */
+.banner { background: linear-gradient(100deg, var(--b1, #c8102e), var(--b2, #8b2f8f)); color: #fff; overflow: hidden; margin-top: 14px; }
+.banner .wrap { font-family: var(--font-display); font-weight: 800; font-size: clamp(48px, 11vw, 112px); line-height: .82; letter-spacing: .01em; text-transform: uppercase; padding-top: 22px; padding-bottom: 0; white-space: nowrap; opacity: .95; transform: translateY(14%); }
+.el-head { padding: 22px 0 6px; }
+.el-head .back { color: var(--muted); text-decoration: none; font-size: 14px; }
+.el-head h1 { font-family: var(--font-display); font-size: clamp(30px, 5vw, 44px); margin: 8px 0 4px; line-height: 1; }
+.el-head p { margin: 0; color: var(--muted); }
+.prevnext { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.prevnext a { font-size: 13px; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; color: var(--muted); background: var(--card); }
+.prevnext a[aria-current] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.el-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; align-items: start; }
+
+.results { width: 100%; border-collapse: collapse; font-size: 14px; }
+.results th { text-align: left; font-size: 11.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; padding: 0 6px 8px; }
+.results td { padding: 8px 6px; border-top: 1px solid var(--line); vertical-align: middle; }
+.results td.n, .results th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.results .party b { display: block; }
+.results .party small { color: var(--muted); font-size: 12px; display: block; max-width: 17em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.results .bar { width: 26%; }
+.results .bar span { display: block; height: 14px; border-radius: 4px; }
+.results tr.sum td { color: var(--muted); }
+.results tr.total td { font-weight: 600; color: var(--text); }
+.results .delta { font-size: 12px; }
+.results .short { display: none; }
+.up { color: #1f8a4c; } .down { color: #c8102e; }
+
+.hemi svg { display: block; width: 100%; height: auto; }
+.hemi text { font-family: var(--font-display); font-weight: 700; fill: var(--text); }
+#council .people { margin-top: 14px; }
+
+.cmp { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.cmp li { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr) 5em; gap: 10px; align-items: center; font-size: 14px; }
+.cmp .track { position: relative; height: 16px; }
+.cmp .track::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--line); }
+.cmp .track span { position: absolute; top: 0; height: 16px; border-radius: 3px; }
+.cmp .n { text-align: right; font-variant-numeric: tabular-nums; }
+
+.winners { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.winners span { font-size: 12px; padding: 5px 8px; border-radius: 8px; color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; }
+.table-wrap { overflow-x: auto; }
+.sections { border-collapse: collapse; font-size: 13px; min-width: 100%; }
+.sections th, .sections td { padding: 6px 8px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sections th { font-size: 11.5px; color: var(--muted); font-weight: 600; position: sticky; top: 0; background: var(--card); }
+.sections th:first-child, .sections td:first-child { text-align: left; position: sticky; left: 0; background: var(--card); }
+.sections tr.tot td { font-weight: 600; border-bottom: 2px solid var(--line); }
+.sections td.win { font-weight: 700; }
+
+@media (max-width: 860px) {
+  .el-grid { grid-template-columns: minmax(0, 1fr); }
+  .results .bar { display: none; }
+  .results { font-size: 13px; }
+  .results .long { display: none; }
+  .results .short { display: inline; }
+  .results td, .results th { padding-left: 3px; padding-right: 3px; }
+  .results .party small { max-width: 9.5em; }
+  .cmp li { grid-template-columns: minmax(0, 8em) minmax(0, 1fr) 4.4em; }
+}
+
+/* The map of census sections */
+.secmap { display: grid; gap: 10px; margin-bottom: 18px; }
+.secmap .chips-nav { margin: 0; }
+.map-box svg { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+.map-box path { stroke: var(--card); stroke-width: 1.6; stroke-linejoin: round; cursor: pointer; transition: fill-opacity .2s; }
+.map-box path:hover { stroke: var(--text); stroke-width: 2.4; }
+.map-box .labels { pointer-events: none; }
+.map-box text { font: 600 12px var(--font-body, Inter, sans-serif); fill: var(--text); paint-order: stroke; stroke: var(--card); stroke-width: 3px; }
+.winners[hidden], .secmap[hidden] { display: none; }

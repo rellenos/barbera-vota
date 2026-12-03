@@ -116,6 +116,7 @@
     $('years').innerHTML = list.map(function (x) { return '<button type="button" data-id="' + x.id + '" aria-pressed="' + (x.id === e.id) + '">' + label(x) + '</button>'; }).join('');
     $('years').onclick = function (ev) { var b = ev.target.closest('button'); if (b) { state.id = b.dataset.id; render(); } };
     $('det-title').textContent = e.name;
+    $('det-more').href = 'eleccio.html?id=' + e.id;
     var seats = e.parties.reduce(function (s, p) { return s + p.e; }, 0);
     $('det-stats').innerHTML = (e.old ? [['Data', dateCa(e.date)], ['Cens', e.census ? fmtN(e.census) : '—']]
       : [['Data', dateCa(e.date)], ['Participació', fmtP(pct(e.voters, e.census))], ['Votants', fmtN(e.voters)], ['Cens', fmtN(e.census)]])
